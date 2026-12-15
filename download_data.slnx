@@ -1,8 +1,8 @@
 <Solution>
-  <Project Path="download_data/download_data.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52">
+  <Project Path="download_data/download_data.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="983bbe78-5300-4890-8c9d-f3705e5f088e">
     <Build Project="false" />
   </Project>
-  <Project Path="plot_raw/plot_raw.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52">
+  <Project Path="plot_raw/plot_raw.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="b3ba01ea-edb8-4f5e-9edf-522bb2cbbe57">
     <Build Project="false" />
   </Project>
 </Solution>

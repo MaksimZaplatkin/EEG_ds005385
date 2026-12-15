@@ -22,6 +22,38 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="download_data.py" />
+    <Compile Include="test_eeg\test_eeg.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="test_eeg\" />
+    <Folder Include="test_eeg\BCICIV_2a_gdf\" />
+    <Folder Include="test_eeg\ds003478_data\" />
+    <Folder Include="test_eeg\ds003478_data\sub-001\" />
+    <Folder Include="test_eeg\ds003478_data\sub-001\eeg\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="test_eeg\BCICIV_2a_gdf\A01E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A01T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A02E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A02T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A03E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A03T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A04E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A04T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A05E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A05T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A06E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A06T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A07E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A07T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A08E.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A08T.gdf" />
+    <Content Include="test_eeg\BCICIV_2a_gdf\A09E.gdf" />
+    <Content Include="test_eeg\ds003478_data\sub-001\eeg\sub-001_task-Rest_run-01_eeg.fdt" />
+    <Content Include="test_eeg\ds003478_data\sub-001\eeg\sub-001_task-Rest_run-01_eeg.set" />
+    <Content Include="test_eeg\ds003478_data\sub-001\eeg\sub-001_task-Rest_run-02_eeg.fdt" />
+    <Content Include="test_eeg\ds003478_data\sub-001\eeg\sub-001_task-Rest_run-02_eeg.set" />
+    <Content Include="test_eeg\test_eeg.pyproj" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
