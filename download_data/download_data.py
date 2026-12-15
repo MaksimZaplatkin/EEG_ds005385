@@ -1,6 +1,7 @@
 """
 download_data.py
-Скачивает одного субъекта из датасета OpenNeuro ds005385 (Dortmund Vital Study).
+Скачивает одного субъекта из OpenNeuro ds005385 (Dortmund Vital Study)
+сразу на диск D:.
 Использование: python download_data.py
 """
 
@@ -9,8 +10,8 @@ import openneuro
 
 # --- НАСТРОЙКИ ---
 DATASET_ID = "ds005385"
-SUBJECT = "001"                 
-TARGET_DIR = "./ds005385"      
+SUBJECT = "001"                     # номер субъекта: "001", "002", ...
+TARGET_DIR = r"E:\lack\ds005385"         
 
 def main():
     # Проверяем, не скачано ли уже

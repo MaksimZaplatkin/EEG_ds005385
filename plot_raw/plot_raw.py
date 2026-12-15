@@ -4,7 +4,7 @@ import numpy as np
 import os
 import glob
 
-BIDS_ROOT = r"C:\Users\Максим\source\repos\download_data\download_data\ds005385" 
+BIDS_ROOT = r"E:\lack\ds005385" 
 SUBJECT = "001"
 
 print(f"Ищем данные в: {BIDS_ROOT}")
