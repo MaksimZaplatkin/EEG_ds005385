@@ -5,13 +5,13 @@ import os
 import glob
 import argparse
 
-# --- АРГУМЕНТЫ ---
-parser = argparse.ArgumentParser()
-parser.add_argument("--data-dir", default=r"E:\lack\ds005385", help="Путь к данным ds005385")
-parser.add_argument("--subject", default="001")
-parser.add_argument("--session", default="1")
-parser.add_argument("--task", default="EyesClosed")
-parser.add_argument("--acq", default="pre")
+# --- АРГУМЕНТЫ КОМАНДНОЙ СТРОКИ ---
+parser = argparse.ArgumentParser(description="Plot raw EEG traces from ds005385")
+parser.add_argument("--data-dir", default=r"E:\lack\ds005385", help="Путь к папке с данными ds005385")
+parser.add_argument("--subject", default="001", help="Номер субъекта (без sub-)")
+parser.add_argument("--session", default="1", help="Номер сессии")
+parser.add_argument("--task", default="EyesClosed", help="Task (EyesClosed/EyesOpen)")
+parser.add_argument("--acq", default="pre", help="Acquisition (pre/post)")
 args = parser.parse_args()
 
 BIDS_ROOT = args.data_dir
@@ -22,18 +22,19 @@ ACQ = args.acq
 
 print(f"Ищем данные в: {BIDS_ROOT}")
 
-# --- 1. ЯВНЫЙ ПОИСК ПО BIDS ---
-pattern = os.path.join(
-    BIDS_ROOT,
-    f"sub-{SUBJECT}",
-    f"ses-{SESSION}",
-    "eeg",
-    f"sub-{SUBJECT}_ses-{SESSION}_task-{TASK}_acq-{ACQ}_eeg.*"
-)
+# --- ЯВНЫЙ ПОИСК ФАЙЛА ПО BIDS-СТРУКТУРЕ ---
+# Ожидаемый путь: sub-001/ses-1/eeg/sub-001_ses-1_task-EyesClosed_acq-pre_eeg.edf
+eeg_dir = os.path.join(BIDS_ROOT, f"sub-{SUBJECT}", f"ses-{SESSION}", "eeg")
+pattern = os.path.join(eeg_dir, f"sub-{SUBJECT}_ses-{SESSION}_task-{TASK}_acq-{ACQ}_eeg.*")
 eeg_files = glob.glob(pattern)
 
-if len(eeg_files) != 1:
-    raise Exception(f"Ожидался 1 файл, найдено {len(eeg_files)}: {eeg_files}")
+if len(eeg_files) == 0:
+    raise FileNotFoundError(
+        f"Файл не найден по шаблону:\n  {pattern}\n"
+        f"Проверь аргументы: subject={SUBJECT}, session={SESSION}, task={TASK}, acq={ACQ}"
+    )
+elif len(eeg_files) > 1:
+    raise Exception(f"Найдено несколько файлов ({len(eeg_files)}), уточни параметры:\n" + "\n".join(eeg_files))
 
 eeg_file = eeg_files[0]
 print(f"Выбран файл: {eeg_file}")
