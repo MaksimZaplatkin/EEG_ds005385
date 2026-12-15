@@ -361,3 +361,13 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+download_data/ds005385/
+download_data/test_eeg/
+*.edf
+*.vhdr
+*.eeg
+*.vmrk
+*.bdf
+*.set
+*.fdt
+*.con
