@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="alpha_power/alpha_power.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="c7443345-d108-49c9-b656-7aa900c6d1b8">
+    <Build Project="false" />
+  </Project>
   <Project Path="download_data/download_data.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="983bbe78-5300-4890-8c9d-f3705e5f088e">
     <Build Project="false" />
   </Project>
