@@ -123,9 +123,10 @@ def main():
     results.to_csv(args.out_csv, index=False)
     print(f"Сохранено: {args.out_csv} ({len(results)} строк)")
 
+        # --- 4. БОКСПЛОТ ---
     # --- 4. БОКСПЛОТ ---
     results["alpha_log10"] = np.log10(results["alpha_power"] + 1e-20)
-
+    
     g1 = results[results["group"] == "20-30"]["alpha_log10"].values
     g2 = results[results["group"] == "60-70"]["alpha_log10"].values
 
@@ -133,13 +134,15 @@ def main():
     print(f"Mann-Whitney U: stat={stat:.1f}, p={pval:.3e}")
     print(f"Медиана 20-30: {np.median(g1):.2f} (log10), 60-70: {np.median(g2):.2f} (log10)")
 
+    n1, n2 = len(g1), len(g2)
+    
     fig, ax = plt.subplots(figsize=(7, 5))
-    ax.boxplot([g1, g2], tick_labels=["20-30", "60-70"])
-    ax.set_ylabel("log10 альфа-мощности (8-12 Гц), Oz/POz")
+    ax.boxplot([g1, g2], tick_labels=[f"20–30\n(N={n1})", f"60–70\n(N={n2})"])
+    ax.set_ylabel("log₁₀ альфа-мощности (В²/Гц), Oz/POz")
     ax.set_xlabel("Возрастная группа")
     ax.set_title(
         f"Альфа-мощность по возрастным группам (ds005385, EyesClosed pre)\n"
-        f"Mann-Whitney p={pval:.3e}"
+        f"Mann–Whitney p={pval:.3e}"
     )
     ax.grid(True, alpha=0.3)
     plt.tight_layout()
